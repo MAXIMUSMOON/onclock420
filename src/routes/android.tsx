@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, MapPin, ShieldCheck, Smartphone } from "lucide-react";
 import { Panel } from "@/components/ui";
 
-const APK_PATH = "/downloads/OnClock420.apk";
+const APK_PATH = "/downloads/OnClock420-android.apk";
 const GITHUB_APK =
-  "https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420.apk";
+  "https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420-android.apk";
 const GITHUB_REPO = "https://github.com/MAXIMUSMOON/onclock420";
 
 export const Route = createFileRoute("/android")({
@@ -40,11 +40,11 @@ function AndroidPage() {
 
         <a
           href={APK_PATH}
-          download="OnClock420.apk"
+          download="OnClock420-android.apk"
           className="press mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-cyan px-4 text-center text-base font-medium text-bg"
         >
           <Download className="size-5" strokeWidth={2} aria-hidden="true" />
-          Download OnClock420.apk
+          Download OnClock420-android.apk
         </a>
 
         <a

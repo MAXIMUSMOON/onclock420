@@ -8,13 +8,13 @@ Hours, pay, and take-home for store shifts and driving — built as a mobile web
 
 ## Android APK
 
-**[Download OnClock420.apk](https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420.apk)** (~12.4 MB, debug build)
+**[Download OnClock420-android.apk](https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420-android.apk)** (~12.4 MB, debug build)
 
 Or open the in-app Android page after you run the web app: `/android`
 
 ### Install on Android
 
-1. Download `OnClock420.apk` on the phone.
+1. Download `OnClock420-android.apk` on the phone.
 2. Open the file. If Android blocks it, allow **Install unknown apps** for Chrome or Files, then open the APK again.
 3. Launch **onClock420** and allow location if you want the store circle and automatic store vs driving rates.
 
