@@ -122,7 +122,7 @@ function StatsPage() {
 
       <Panel>
         <p className="text-sm text-muted">Average shift, before tax</p>
-        <p className="mt-3 font-display text-5xl leading-none tabular-nums tracking-tight">{money(avgShiftPay)}</p>
+        <p className="mt-3 font-display text-5xl leading-none tabular-nums tracking-tight text-green">{money(avgShiftPay)}</p>
         <p className="mt-3 text-sm tabular-nums text-muted">
           {hoursLabel(avgShiftMs)} · {money(blended)}/hr blended
         </p>

@@ -59,13 +59,13 @@ function MeterPage() {
     <div className="flex flex-col pt-8">
       <p className="text-sm text-muted">Just for curiosity</p>
       <h1 className="mt-2 font-display text-3xl tracking-tight">Stopwatch</h1>
-      <p className="mt-8 font-display text-6xl leading-none tabular-nums tracking-tight">{money(gross)}</p>
+      <p className="mt-8 font-display text-6xl leading-none tabular-nums tracking-tight text-green">{money(gross)}</p>
       <p className="mt-3 text-base tabular-nums text-muted">
         <span className="text-fg">{money(net)}</span> after tax
       </p>
       <p className="mt-6 font-display text-4xl tabular-nums tracking-tight">{stopwatch(elapsed)}</p>
       <div className="mt-6 h-1 overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
-        <div className="h-full bg-accent" style={{ width: `${frac * 100}%` }} />
+        <div className="h-full bg-cyan" style={{ width: `${frac * 100}%` }} />
       </div>
       <p className="mt-3 text-sm text-muted">
         {ratePerHourLabel(rate)}

@@ -328,7 +328,7 @@ function SettingsPage() {
               role="radio"
               aria-checked={settings.filing === filing}
               onClick={() => updateSettings({ filing })}
-              className={`press h-12 rounded-lg border px-3 text-left text-base ${settings.filing === filing ? "border-accent bg-surface-2 text-fg" : "border-border text-muted"}`}
+              className={`press h-12 rounded-lg border px-3 text-left text-base ${settings.filing === filing ? "border-cyan bg-surface-2 text-fg" : "border-border text-muted"}`}
             >
               {FILING_LABEL[filing]}
             </button>
@@ -377,7 +377,7 @@ function SettingsPage() {
         <div className="mt-4">
           <Link
             to="/android"
-            className="press inline-flex h-12 w-full items-center justify-center rounded-lg bg-accent px-4 text-center text-base font-medium text-accent-fg"
+            className="press inline-flex h-12 w-full items-center justify-center rounded-lg bg-cyan px-4 text-center text-base font-medium text-bg"
           >
             Get the Android APK
           </Link>

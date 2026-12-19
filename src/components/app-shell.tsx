@@ -81,7 +81,7 @@ function Alerts() {
 }
 
 function Kitten() {
-  return <img src="/kitten.png?v=7" alt="" className="kitten-bg" />;
+  return <img src="/kitten.png?v=9" alt="" className="kitten-bg" />;
 }
 
 function Mark() {
@@ -156,7 +156,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="mx-auto flex h-dvh w-full max-w-md flex-col">
-      <div className="flex shrink-0 items-center justify-between gap-3 px-4 safe-top">
+      <div className="app-top flex shrink-0 items-center justify-between gap-3 px-4 safe-top">
         <Mark />
         <Kitten />
       </div>
@@ -177,7 +177,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={tab.to}
                 to={tab.to}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium ${active ? "text-fg" : "text-muted"}`}
+                className={`flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium ${active ? "text-cyan" : "text-muted"}`}
               >
                 <Icon className="size-5" aria-hidden="true" strokeWidth={1.75} />
                 {tab.label}

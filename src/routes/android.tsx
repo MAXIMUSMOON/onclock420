@@ -33,7 +33,7 @@ function AndroidPage() {
           <div className="min-w-0">
             <h2 className="text-base font-medium">Download the APK</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              Debug build for sideloading · about 6.6 MB · Android 8+
+              Debug build for sideloading · about 12.4 MB · Android 8+
             </p>
           </div>
         </div>
@@ -41,7 +41,7 @@ function AndroidPage() {
         <a
           href={APK_PATH}
           download="OnClock420.apk"
-          className="press mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-center text-base font-medium text-accent-fg"
+          className="press mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-cyan px-4 text-center text-base font-medium text-bg"
         >
           <Download className="size-5" strokeWidth={2} aria-hidden="true" />
           Download OnClock420.apk

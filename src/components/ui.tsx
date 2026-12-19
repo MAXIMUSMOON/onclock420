@@ -4,7 +4,7 @@ import { money } from "@/lib/format";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-accent-fg",
+  primary: "bg-cyan text-bg font-medium",
   secondary: "border border-border bg-surface-2 text-fg",
   ghost: "bg-transparent text-muted",
   danger: "border border-border bg-transparent text-danger",
@@ -50,7 +50,7 @@ export function MoneyPair({ gross, net, large = false }: { gross: number; net: n
   return (
     <div className="flex items-end justify-between gap-4">
       <p
-        className={`font-display leading-none tabular-nums tracking-tight ${large ? "text-5xl" : "text-4xl"}`}
+        className={`font-display leading-none tabular-nums tracking-tight ${large ? "text-5xl" : "text-4xl"} text-green`}
       >
         {money(gross)}
       </p>

@@ -16,7 +16,7 @@ export const Route = createRootRoute({
         name: "description",
         content: "Track in-store and driving pay around your job, with a Bossier City take-home estimate.",
       },
-      { name: "theme-color", content: "#0c0d0f" },
+      { name: "theme-color", content: "#282a36" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: APP_NAME },
