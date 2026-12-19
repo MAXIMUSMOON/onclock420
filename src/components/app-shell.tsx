@@ -151,7 +151,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   useShiftTracker();
 
   if (!ready) return <div className="min-h-dvh" />;
-  if (!name) return <Welcome />;
+  const onAndroidPage = pathname === "/android" || pathname.startsWith("/android/");
+  if (!name && !onAndroidPage) return <Welcome />;
 
   return (
     <div className="mx-auto flex h-dvh w-full max-w-md flex-col">

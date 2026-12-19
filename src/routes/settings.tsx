@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { FenceSketch } from "@/components/fence-sketch";
 import { Button, Field, Panel, TextInput } from "@/components/ui";
 import { dateKey, money } from "@/lib/format";
@@ -366,6 +366,22 @@ function SettingsPage() {
         ) : (
           <p className="mt-4 text-sm text-muted">Log a shift and the split shows up here.</p>
         )}
+      </Panel>
+
+      <Panel>
+        <h2 className="text-base font-medium">Android app</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Install onClock420 as an APK on an Android phone. Same clock, rates, GPS fence, and saved
+          hours.
+        </p>
+        <div className="mt-4">
+          <Link
+            to="/android"
+            className="press inline-flex h-12 w-full items-center justify-center rounded-lg bg-accent px-4 text-center text-base font-medium text-accent-fg"
+          >
+            Get the Android APK
+          </Link>
+        </div>
       </Panel>
 
       <Panel>
