@@ -8,7 +8,7 @@ Hours, pay, and take-home for store shifts and driving — built as a mobile web
 
 ## Android APK
 
-**[Download OnClock420.apk](https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420.apk)** (~6.6 MB, debug build)
+**[Download OnClock420.apk](https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420.apk)** (~12.4 MB, debug build)
 
 Or open the in-app Android page after you run the web app: `/android`
 
