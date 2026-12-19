@@ -3,7 +3,7 @@
 Hours, pay, and take-home for store shifts and driving — built as a mobile web app, with an Android APK for sideloading.
 
 <p align="center">
-  <img src="screenshots/christmas-phone.png" alt="onClock420 on a phone" width="280" />
+  <img src="screenshots/android-fixed-today.png" alt="onClock420 on a phone" width="280" />
 </p>
 
 ## Android APK
@@ -41,4 +41,4 @@ Then open the local URL Vite prints (usually `http://localhost:8080`).
 
 | Today | Clock |
 | --- | --- |
-| ![Today](screenshots/christmas-today.png) | ![Clock on](screenshots/christmas-clock.png) |
+| ![Today](screenshots/android-fixed-today.png) | ![Clock on](screenshots/android-fixed-clock.png) |

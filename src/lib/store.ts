@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { classify, DEFAULT_RADIUS_M, type Zone } from "@/lib/geo";
+import { clampRadiusM, classify, DEFAULT_RADIUS_M, type Zone } from "@/lib/geo";
 import { dayBounds } from "@/lib/format";
 import { overlapsExisting } from "@/lib/pay";
 import type { Filing } from "@/lib/tax";
@@ -233,7 +233,7 @@ export function readBackup(raw: unknown):
       settings.fence = {
         lat,
         lng,
-        radiusM: Number.isFinite(radius) ? Math.min(400, Math.max(40, radius)) : DEFAULT_RADIUS_M,
+        radiusM: Number.isFinite(radius) ? clampRadiusM(radius) : DEFAULT_RADIUS_M,
         label: typeof fence.label === "string" ? fence.label.slice(0, 80) : "Store",
       };
     }
@@ -370,7 +370,11 @@ export const useStore = create<Store>()(
 
       setFence: (fence) =>
         set((state) => ({
-          settings: { ...state.settings, fence, dismissedPin: true },
+          settings: {
+            ...state.settings,
+            fence: { ...fence, radiusM: clampRadiusM(fence.radiusM) },
+            dismissedPin: true,
+          },
         })),
 
       clearFence: () =>
@@ -831,7 +835,7 @@ export const useStore = create<Store>()(
           settings.fence = {
             lat: Number(fence.lat),
             lng: Number(fence.lng),
-            radiusM: Number.isFinite(radius) ? Math.min(400, Math.max(40, radius)) : DEFAULT_RADIUS_M,
+            radiusM: Number.isFinite(radius) ? clampRadiusM(radius) : DEFAULT_RADIUS_M,
             label: typeof fence.label === "string" ? fence.label.slice(0, 80) : "Store",
           };
           if (!Number.isFinite(settings.fence.lat) || !Number.isFinite(settings.fence.lng)) {

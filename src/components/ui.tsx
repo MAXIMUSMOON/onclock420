@@ -4,10 +4,10 @@ import { money } from "@/lib/format";
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-cyan text-bg font-medium",
-  secondary: "border border-border bg-surface-2 text-fg",
-  ghost: "bg-transparent text-muted",
-  danger: "border border-border bg-transparent text-danger",
+  primary: "bg-cyan text-[#282a36] font-medium",
+  secondary: "border-2 border-border bg-bg text-fg",
+  ghost: "border-2 border-border bg-transparent text-fg",
+  danger: "border-2 border-red bg-transparent text-red hover:bg-red/10",
 };
 
 export function Button({
@@ -18,7 +18,7 @@ export function Button({
   return (
     <button
       type="button"
-      className={`press inline-flex h-12 w-full items-center justify-center rounded-lg px-4 text-center text-base font-medium disabled:opacity-40 ${variants[variant]} ${className}`}
+      className={`press inline-flex h-14 w-full items-center justify-center rounded-xl px-4 text-center text-base font-medium disabled:opacity-40 transition-all ${variants[variant]} ${className}`}
       {...props}
     />
   );
@@ -27,7 +27,7 @@ export function Button({
 export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
-      className="h-12 w-full rounded-lg border border-border bg-bg px-3 text-base text-fg outline-none placeholder:text-muted"
+      className="h-14 w-full rounded-xl border-2 border-border bg-bg px-3 text-base text-fg outline-none placeholder:text-muted focus:border-cyan transition-colors"
       {...props}
     />
   );
@@ -43,7 +43,7 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 }
 
 export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-2xl bg-surface p-4 ${className}`}>{children}</section>;
+  return <section className={`rounded-2xl bg-surface border-2 border-border p-5 shadow-sm ${className}`}>{children}</section>;
 }
 
 export function MoneyPair({ gross, net, large = false }: { gross: number; net: number; large?: boolean }) {

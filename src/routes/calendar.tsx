@@ -79,9 +79,9 @@ function CalendarPage() {
   }
 
   return (
-    <div className="pt-6">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="font-display text-3xl tracking-tight">{monthTitle(cursor.year, cursor.month)}</h1>
+    <div className="w-full min-w-0 overflow-x-hidden pt-6">
+      <div className="flex min-w-0 items-center justify-between gap-3">
+        <h1 className="min-w-0 font-display text-3xl tracking-tight">{monthTitle(cursor.year, cursor.month)}</h1>
         <div className="flex gap-2">
           <button
             type="button"
@@ -130,14 +130,14 @@ function CalendarPage() {
         {money(showHourly ? monthTotals.gross : monthTotals.cash)} {showHourly ? "before tax" : "cash"} this month
       </p>
 
-      <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs text-muted">
+      <div className="mt-4 grid w-full min-w-0 grid-cols-7 gap-y-2 overflow-x-hidden text-center text-xs text-muted">
         {WEEKDAYS.map((label, index) => (
           <div key={`${label}-${index}`} className="py-1">
             {label}
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid w-full min-w-0 grid-cols-7 gap-y-2 overflow-x-hidden">
         {cells.map((date) => {
           const key = dateKey(date.getTime());
           const inMonth = date.getMonth() === cursor.month;
@@ -152,7 +152,7 @@ function CalendarPage() {
               type="button"
               aria-pressed={isSelected}
               onClick={() => choose(key)}
-              className={`flex h-16 flex-col items-center justify-center rounded-lg px-0.5 ${isSelected ? "bg-surface-2" : ""} ${isToday ? "ring-1 ring-border" : ""} ${inMonth ? "" : "opacity-40"}`}
+              className={`flex h-12 min-w-0 flex-col items-center justify-center overflow-hidden rounded-lg px-0.5 ${isSelected ? "bg-surface-2" : ""} ${isToday ? "ring-1 ring-cyan" : ""} ${inMonth ? "" : "opacity-40"}`}
             >
               <span className="text-xs text-muted">{date.getDate()}</span>
               <span className="mt-1 max-w-full truncate text-xs font-medium tabular-nums text-fg">{amount}</span>

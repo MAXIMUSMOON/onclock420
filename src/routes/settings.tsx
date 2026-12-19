@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FenceSketch } from "@/components/fence-sketch";
+import { FenceMap } from "@/components/fence-map";
 import { Button, Field, Panel, TextInput } from "@/components/ui";
 import { dateKey, money } from "@/lib/format";
-import { formatRadius, DEFAULT_RADIUS_M } from "@/lib/geo";
+import { DEFAULT_RADIUS_M, feetToRadiusM, formatRadius, MAX_RADIUS_FT, MIN_RADIUS_FT, radiusFeet } from "@/lib/geo";
 import { primeLocation } from "@/lib/location";
 import { yearSnapshot } from "@/lib/pay";
 import { searchPlaces, type PlaceHit } from "@/lib/places";
@@ -241,22 +241,24 @@ function SettingsPage() {
             <p className="text-sm tabular-nums text-muted">
               {settings.fence.lat.toFixed(5)}, {settings.fence.lng.toFixed(5)}
             </p>
-            <FenceSketch fence={settings.fence} gps={gps} />
-            <Field label={`Circle size · ${formatRadius(settings.fence.radiusM)}`}>
-              <input
-                type="range"
-                min={40}
-                max={400}
-                step={10}
-                value={settings.fence.radiusM}
-                aria-label="Store circle radius"
-                onChange={(event) => {
-                  const fence = useStore.getState().settings.fence;
-                  if (!fence) return;
-                  setFence({ ...fence, radiusM: Number(event.target.value) });
-                }}
-              />
-            </Field>
+            <FenceMap fence={settings.fence} gps={gps} />
+            <div className="mt-4 rounded-xl border-2 border-border bg-bg px-3 py-3">
+              <Field label={`Circle size · ${formatRadius(settings.fence.radiusM)}`}>
+                <input
+                  type="range"
+                  min={MIN_RADIUS_FT}
+                  max={MAX_RADIUS_FT}
+                  step={5}
+                  value={radiusFeet(settings.fence.radiusM)}
+                  aria-label="Store circle radius"
+                  onChange={(event) => {
+                    const fence = useStore.getState().settings.fence;
+                    if (!fence) return;
+                    setFence({ ...fence, radiusM: feetToRadiusM(Number(event.target.value)) });
+                  }}
+                />
+              </Field>
+            </div>
             <p className="mt-2 text-sm text-muted">
               Cover the building, not the parking lot. The circle starts at 150 ft.
             </p>
@@ -328,7 +330,7 @@ function SettingsPage() {
               role="radio"
               aria-checked={settings.filing === filing}
               onClick={() => updateSettings({ filing })}
-              className={`press h-12 rounded-lg border px-3 text-left text-base ${settings.filing === filing ? "border-cyan bg-surface-2 text-fg" : "border-border text-muted"}`}
+              className={`press h-12 rounded-lg border-2 px-3 text-left text-base ${settings.filing === filing ? "border-cyan bg-bg text-fg" : "border-border bg-bg text-fg"}`}
             >
               {FILING_LABEL[filing]}
             </button>

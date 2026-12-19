@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { BarChart3, CalendarDays, Clock, SlidersHorizontal, Timer } from "lucide-react";
 import { durationLabel } from "@/lib/format";
@@ -92,6 +92,40 @@ function Mark() {
   );
 }
 
+function useScrollWhenNeeded(active: boolean, pathname: string) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const el = ref.current;
+    if (!el) return;
+
+    const update = () => {
+      const nav = document.querySelector("nav[aria-label='Sections']");
+      const navHeight = nav instanceof HTMLElement ? nav.getBoundingClientRect().height : 0;
+      el.style.paddingBottom = `${Math.ceil(navHeight + 12)}px`;
+      const needsScroll = el.scrollHeight - el.clientHeight > 1;
+      el.style.overflowY = needsScroll ? "auto" : "hidden";
+      if (!needsScroll) el.scrollTop = 0;
+    };
+
+    update();
+    const resize = new ResizeObserver(update);
+    resize.observe(el);
+    for (const child of el.children) resize.observe(child);
+    const mutations = new MutationObserver(update);
+    mutations.observe(el, { childList: true, subtree: true, characterData: true, attributes: true });
+    window.addEventListener("resize", update);
+    return () => {
+      resize.disconnect();
+      mutations.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [active, pathname]);
+
+  return ref;
+}
+
 function Welcome() {
   const setName = useStore((state) => state.setName);
   const [value, setValue] = useState("");
@@ -136,6 +170,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const name = useStore((state) => state.name);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const scrollRef = useScrollWhenNeeded(ready && Boolean(name), pathname);
 
   useEffect(() => {
     const unsub = useStore.persist.onFinishHydration(() => {
@@ -160,13 +195,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Mark />
         <Kitten />
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-32">
+      <div ref={scrollRef} className="app-scroll min-h-0 flex-1 px-4">
         <Alerts />
         {children}
       </div>
       <div className="fixed inset-x-0 bottom-0 z-20">
         <nav
-          className="mx-auto grid max-w-md grid-cols-5 border-t border-border bg-bg safe-bottom"
+          className="mx-auto grid max-w-md grid-cols-5 border-t-2 border-border bg-surface safe-bottom"
           aria-label="Sections"
         >
           {tabs.map((tab) => {
@@ -177,9 +212,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={tab.to}
                 to={tab.to}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium ${active ? "text-cyan" : "text-muted"}`}
+                className={`tab-link flex flex-col items-center justify-center gap-1 text-xs font-medium ${active ? "text-cyan" : "text-muted"}`}
               >
-                <Icon className="size-5" aria-hidden="true" strokeWidth={1.75} />
+                <Icon className="size-6" aria-hidden="true" strokeWidth={1.75} />
                 {tab.label}
               </Link>
             );
