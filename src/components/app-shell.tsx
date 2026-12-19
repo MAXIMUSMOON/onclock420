@@ -4,6 +4,7 @@ import { BarChart3, CalendarDays, Clock, SlidersHorizontal, Timer } from "lucide
 import { durationLabel } from "@/lib/format";
 import { openShift, useStore, type Zone } from "@/lib/store";
 import { useShiftTracker } from "@/lib/use-tracker";
+import { AndroidUpdateBanner } from "@/components/android-update";
 import { Button, Field, TextInput } from "@/components/ui";
 
 const tabs = [
@@ -196,6 +197,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Kitten />
       </div>
       <div ref={scrollRef} className="app-scroll min-h-0 flex-1 px-4">
+        {pathname === "/settings" ? null : <AndroidUpdateBanner />}
         <Alerts />
         {children}
       </div>

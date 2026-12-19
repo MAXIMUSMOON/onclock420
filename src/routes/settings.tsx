@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AndroidInstallPanel, AndroidUpdatePanel } from "@/components/android-update";
 import { FenceMap } from "@/components/fence-map";
 import { Button, Field, Panel, TextInput } from "@/components/ui";
 import { dateKey, money } from "@/lib/format";
@@ -370,21 +371,25 @@ function SettingsPage() {
         )}
       </Panel>
 
-      <Panel>
-        <h2 className="text-base font-medium">Android app</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          Install onClock420 as an APK on an Android phone. Same clock, rates, GPS fence, and saved
-          hours.
-        </p>
-        <div className="mt-4">
-          <Link
-            to="/android"
-            className="press inline-flex h-12 w-full items-center justify-center rounded-lg bg-cyan px-4 text-center text-base font-medium text-bg"
-          >
-            Get the Android APK
-          </Link>
-        </div>
-      </Panel>
+      <AndroidUpdatePanel />
+
+      <AndroidInstallPanel>
+        <Panel>
+          <h2 className="text-base font-medium">Android app</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Install onClock420 as an APK on an Android phone. Same clock, rates, GPS fence, and saved
+            hours.
+          </p>
+          <div className="mt-4">
+            <Link
+              to="/android"
+              className="press inline-flex h-12 w-full items-center justify-center rounded-lg bg-cyan px-4 text-center text-base font-medium text-bg"
+            >
+              Get the Android APK
+            </Link>
+          </div>
+        </Panel>
+      </AndroidInstallPanel>
 
       <Panel>
         <h2 className="text-base font-medium">Saved on this device</h2>
