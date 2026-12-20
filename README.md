@@ -1,6 +1,6 @@
 # onClock420
 
-Hours, pay, and take-home for store shifts and driving — built as a mobile web app, with an Android APK for sideloading.
+Hours, pay, and take-home for store shifts and driving — built as a mobile web app, with a native Android APK for sideloading.
 
 <p align="center">
   <img src="screenshots/android-fixed-today.png" alt="onClock420 on a phone" width="280" />
@@ -8,16 +8,17 @@ Hours, pay, and take-home for store shifts and driving — built as a mobile web
 
 ## Android APK
 
-**[Download OnClock420-android-1.1.apk](https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420-android-1.1.apk)** (~6.3 MB, debug build, version 1.1)
+**[Download OnClock420-android-2.0.apk](https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420-android-2.0.apk)** (~12 MB, debug build, version 2.0)
 
 Or open the in-app Android page after you run the web app: `/android`
 
 ### Install on Android
 
-1. Download `OnClock420-android-1.1.apk` on the phone. This first install of 1.1 still comes from this page, because older builds cannot update themselves.
-2. Open the file. If Android blocks it, allow **Install unknown apps** for Chrome or Files, then open the APK again.
-3. Launch **onClock420** and allow location if you want the store circle and automatic store vs driving rates.
-4. Later updates show up inside the app when the published version number is higher. Tap **Update now**. Android will ask you to confirm the install, and the first time it may ask you to allow installs from onClock420.
+1. If onClock420 1.1 is already on the phone, open the app and tap **Update now** when version 2.0 appears. Android will ask you to confirm the install.
+2. For a first install, download `OnClock420-android-2.0.apk` on the phone.
+3. Open the file. If Android blocks it, allow **Install unknown apps** for Chrome or Files, then open the APK again.
+4. Launch **onClock420** and allow location all the time if you want the store circle and automatic store vs driving rates while the phone is locked.
+5. Later updates show up inside the app when the published version number is higher. Tap **Update now**. Android will ask you to confirm the install, and the first time it may ask you to allow installs from onClock420.
 
 This APK is for testing. It is not a Play Store listing, so Android may warn that the installer is unknown.
 

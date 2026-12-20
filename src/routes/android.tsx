@@ -2,9 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Download, MapPin, ShieldCheck, Smartphone } from "lucide-react";
 import { Panel } from "@/components/ui";
 
-const APK_PATH = "/downloads/OnClock420-android-1.1.apk";
+const APK_PATH = "/downloads/OnClock420-android-2.0.apk";
 const GITHUB_APK =
-  "https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420-android-1.1.apk";
+  "https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420-android-2.0.apk";
 const GITHUB_REPO = "https://github.com/MAXIMUSMOON/onclock420";
 
 export const Route = createFileRoute("/android")({
@@ -19,9 +19,9 @@ function AndroidPage() {
         <p className="text-sm text-muted">Install on Android</p>
         <h1 className="mt-1 font-display text-5xl tracking-tight">onClock420</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Same hours app you already use: clock in and out, store vs driving pay, overtime, cash,
-          calendar, stats, and tax estimate. This APK wraps that app so it opens from your home
-          screen.
+          Native Android app for clock in and out, store vs driving pay, overtime, cash,
+          calendar, stats, and tax estimate. Location keeps checking in the background while a
+          shift is open.
         </p>
       </header>
 
@@ -33,18 +33,18 @@ function AndroidPage() {
           <div className="min-w-0">
             <h2 className="text-base font-medium">Download the APK</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              Version 1.1 · debug build for sideloading · about 6.3 MB · Android 8+
+              Version 2.0 · debug build for sideloading · about 12 MB · Android 8+
             </p>
           </div>
         </div>
 
         <a
           href={APK_PATH}
-          download="OnClock420-android-1.1.apk"
+          download="OnClock420-android-2.0.apk"
           className="press mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-cyan px-4 text-center text-base font-medium text-bg"
         >
           <Download className="size-5" strokeWidth={2} aria-hidden="true" />
-          Download OnClock420-android-1.1.apk
+          Download OnClock420-android-2.0.apk
         </a>
 
         <a
@@ -88,8 +88,8 @@ function AndroidPage() {
             <div>
               <p className="font-medium">Open onClock420 and allow location</p>
               <p className="mt-1 text-sm leading-relaxed text-muted">
-                Location powers the store circle and automatic store vs driving rates. You can still
-                switch rates by hand if you skip it.
+                Allow location all the time so a clocked-in shift can keep checking in the
+                background. You can still switch rates by hand if you skip it.
               </p>
             </div>
           </li>

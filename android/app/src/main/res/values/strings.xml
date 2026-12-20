@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">onClock420 Android</string>
+    <string name="tracking_channel">Shift location</string>
+    <string name="tracking_title">onClock420 is tracking this shift</string>
+    <string name="tracking_text">Location keeps checking store and driving pay while you are clocked in.</string>
+</resources>

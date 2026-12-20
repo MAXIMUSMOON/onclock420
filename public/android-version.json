@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apkUrl": "https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420-android-1.1.apk",
-  "notes": "The app can now check its version and install updates from inside onClock420."
+  "versionCode": 3,
+  "versionName": "2.0",
+  "apkUrl": "https://github.com/MAXIMUSMOON/onclock420/raw/main/public/downloads/OnClock420-android-2.0.apk",
+  "notes": "Native Android app with background location while a shift is open."
 }
